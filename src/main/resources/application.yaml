@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: springai_deepseek_2026
+
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY}
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.2
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: debug
+    com.test: debug
+
+server:
+  port: 8080
