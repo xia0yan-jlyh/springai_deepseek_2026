@@ -1,5 +1,6 @@
 package com.test.config;
 
+import com.test.constants.SystemConstants;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -36,6 +37,20 @@ public class CommonConfiguration {
     ) {
         return builder
                 .defaultSystem("你是一名专业的 Java 开发助手")
+                .defaultAdvisors(
+                        MessageChatMemoryAdvisor.builder(chatMemory).build(),
+                        new SimpleLoggerAdvisor()
+                )
+                .build();
+    }
+
+    @Bean
+    public ChatClient gameChatClient(
+            ChatClient.Builder builder,
+            ChatMemory chatMemory
+    ) {
+        return builder
+                .defaultSystem(SystemConstants.GAME_SYSTEM_PROMPT)
                 .defaultAdvisors(
                         MessageChatMemoryAdvisor.builder(chatMemory).build(),
                         new SimpleLoggerAdvisor()
