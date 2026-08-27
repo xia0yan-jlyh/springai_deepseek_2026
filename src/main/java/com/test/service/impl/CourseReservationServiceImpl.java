@@ -3,7 +3,7 @@ package com.test.service.impl;
 import com.test.entity.CourseReservation;
 import com.test.mapper.CourseReservationMapper;
 import com.test.service.ICourseReservationService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import org.springframework.stereotype.Service;
 
 /**

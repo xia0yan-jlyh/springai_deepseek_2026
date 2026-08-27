@@ -1,7 +1,7 @@
 package com.test.service;
 
 import com.test.entity.CourseReservation;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 /**
  * <p>
