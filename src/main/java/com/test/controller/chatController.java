@@ -17,11 +17,12 @@ public class chatController {
     @PostMapping(value = "/chat",produces = "text/html;charset=utf-8")
     public Flux<String> chat(@RequestParam("prompt") String prompt,
                              @RequestParam("chatId") String chatId) {
+        String conversationId = "chat:" + chatId;
         return chatClient.prompt()
                 .user(prompt)
                 .advisors(advisor -> advisor.param(
                         ChatMemory.CONVERSATION_ID,
-                        chatId
+                        conversationId
                 ))
                 .stream()
                 .content();

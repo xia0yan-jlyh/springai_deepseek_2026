@@ -17,11 +17,12 @@ public class GameController {
 
     @RequestMapping(value = "/game",produces = "text/html;charset=utf-8")
     public Flux<String> game(String prompt, String chatId) {
+        String conversationId = "game:" + chatId;
         return gameChatClient.prompt()
                 .user(prompt)
                 .advisors(advisor -> advisor.param(
                         ChatMemory.CONVERSATION_ID,
-                        chatId
+                        conversationId
                 ))
                 .stream()
                 .content();

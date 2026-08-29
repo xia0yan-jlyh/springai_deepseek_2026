@@ -1,6 +1,7 @@
 package com.test.config;
 
 import com.test.constants.SystemConstants;
+import com.test.tools.CourseTools;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -13,6 +14,12 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class CommonConfiguration {
+
+    private final CourseTools courseTools;
+
+    public CommonConfiguration(CourseTools courseTools) {
+        this.courseTools = courseTools;
+    }
 
     @Bean
     public ChatMemoryRepository chatMemoryRepository() {
@@ -55,6 +62,23 @@ public class CommonConfiguration {
                         MessageChatMemoryAdvisor.builder(chatMemory).build(),
                         new SimpleLoggerAdvisor()
                 )
+                .build();
+    }
+
+
+
+    @Bean
+    public ChatClient serviceChatClient(
+            ChatClient.Builder builder,
+            ChatMemory chatMemory
+    ) {
+        return builder
+                .defaultSystem(SystemConstants.SERVICE_SYSTEM_PROMPT)
+                .defaultAdvisors(
+                        MessageChatMemoryAdvisor.builder(chatMemory).build(),
+                        new SimpleLoggerAdvisor()
+                )
+                .defaultTools(courseTools)
                 .build();
     }
 }
